@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emotional Gift</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* ---------------- GIFT ---------------- */
+.gift-wrap{padding:18px;}
+.gift{
+  width:300px;height:300px;
+  background:linear-gradient(145deg,#c1121f,#780000);
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 30px 70px rgba(0,0,0,.4);
+  animation:float 2.8s infinite ease-in-out;
+  overflow:hidden;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-16px);}
+}
+.gift-lid{
+  position:absolute;
+  top:-40px;left:-45px;
+  width:390px;height:95px;
+  background:linear-gradient(145deg,#e63946,#9d0208);
+  border-radius:26px;
+  z-index:5;
+}
+.ribbon-v,.ribbon-h{
+  position:absolute;
+  background:linear-gradient(#ffd166,#fcbf49);
+  z-index:4;
+}
+.ribbon-v{width:32px;height:100%;left:50%;transform:translateX(-50%);}
+.ribbon-h{height:32px;width:100%;top:50%;transform:translateY(-50%);}
+
+.gift-text-area{
+  position:absolute;inset:0;
+  display:flex;justify-content:center;align-items:center;
+  z-index:6;
+}
+.gift-text-box{
+  padding:10px 18px;
+  background:#fff;border-radius:14px;
+  font-weight:600;
+}
+
+.password-wrap{
+  position:absolute;inset:0;
+  background:#fff;border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  opacity:0;
+  pointer-events:none;
+  z-index:10;
+}
+.password-wrap input{
+  width:220px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  text-align:center;
+}
+.password-wrap button{
+  padding:10px 28px;
+  border:none;
+  border-radius:22px;
+  background:#000;color:#fff;
+  cursor:pointer;
+}
+.gift.active .gift-text-area{display:none;}
+.gift.active .password-wrap{opacity:1;pointer-events:auto;}
+
+/* ---------------- COMMON ---------------- */
+.page{
+  display:none;
+  width:300px;height:300px;
+  border-radius:20px;
+  box-shadow:0 30px 70px rgba(0,0,0,.4);
+  position:relative;
+  overflow:hidden;
+}
+.page-content{
+  height:100%;
+  padding:18px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+
+.glass-bubble {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  padding: 15px;
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* ZIG ZAG ANIMATION */
+@keyframes zigzag {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -3px); }
+  50% { transform: translate(-3px, 3px); }
+  75% { transform: translate(3px, 3px); }
+  100% { transform: translate(0, 0); }
+}
+.zig-zag-wish {
+  animation: zigzag 1s infinite linear;
+  display: inline-block;
+}
+
+.arrow, .back-arrow{
+  position:absolute;
+  bottom:10px;
+  font-size:20px;
+  cursor:pointer;
+  z-index:20;
+  color: inherit;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.arrow{right:8px;}
+.back-arrow{left:8px;}
+
+/* Page Styles */
+.page2{ background:linear-gradient(135deg,#ff758c,#ff7eb3); position: relative;}
+.thought{ background:linear-gradient(135deg,#ff9a9e,#fecfef); color:#3b1d1d; font-size:14px;}
+.page4{ background:linear-gradient(135deg,#fbc2eb,#a6c1ee); }
+.page4::before {
+  content: "😞 🧿 😞 🧿 😞 🧿";
+  position: absolute; opacity: 0.1; font-size: 20px; width: 100%; text-align: center; line-height: 40px; pointer-events: none;
+}
+.page7{ background:radial-gradient(circle at top,#1e3c72,#2a5298,#ff7eb3); color:#fff; text-align:center;}
+
+.outline{
+  font-size:26px; font-weight:800; color:#000;
+  text-shadow: 1px 1px 0 #ffd700, -1px 1px 0 #ffd700, 1px -1px 0 #ffd700, -1px -1px 0 #ffd700;
+}
+.year{
+  font-size:56px; font-weight:900;
+  background:linear-gradient(45deg,#fff,#ffd166);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+</style>
+</head>
+
+<body>
+
+<div class="gift-wrap" id="giftSection">
+  <div class="gift" id="giftBox" onclick="this.classList.add('active')">
+    <div class="gift-lid"></div>
+    <div class="ribbon-v"></div>
+    <div class="ribbon-h"></div>
+    <div class="gift-text-area"><div class="gift-text-box">𝙏𝙤𝙪𝙘𝙝 𝙈𝙚 𝘿𝙚𝙖𝙧 𝙀𝙢𝙤𝙩𝙞𝙤𝙣𝙖𝙡𝙡𝙮.🤌</div></div>
+    <div class="password-wrap">
+      <input type="password" id="pass" placeholder="Password">
+      <button onclick="openGift()">Unlock 💝</button>
+    </div>
+  </div>
+</div>
+
+<div class="page page2" id="page2">
+  <div style="color:#000; font-weight:bold; position:absolute; top:20px; width:100%; text-align:center;">𝟑𝟏𝐬𝐭 𝐃𝐞𝐜. 𝟐𝟎𝟐𝟓 ⏰𝟏𝟏:𝟏𝟏𝐏𝐌</div>
+  <div class="page-content" style="justify-content:center;">
+    <div class="glass-bubble">
+      <div class="outline">𝙃𝙚𝙖𝙧𝙩𝙛𝙚𝙡𝙩</div>
+      <div class="outline">𝙏𝙝𝙖𝙣𝙠𝙮𝙤𝙪...🧿</div>
+      <div class="outline">🤲🙅</div>
+    </div>
+  </div>
+  <div class="arrow" onclick="go('page2','page3')">➜</div>
+</div>
+
+<div class="page thought" id="page3">
+  <div class="page-content"><i><b>
+वक़्त के खत्म होने से पहले इन चंद लम्हों में बस इतना कहना है, दिल के किसी कोने से निकले एक लब्ज़ कहना है, Thankyou उन पलों के लिए जहाँ तुम मेरे साथ रहे, जब मेरे बिना कहे भी तुम मेरी हर बात समझ गए, सायद तुम्हें अंदाज़ा भी ना हो कभी पर तुम्हारी मौजूद़गी बन गई मेरी ताकत सभी, वो छोटी छोटी बातें वो खामोश सी धुन जब जब दुनिया भरी लगी तुम बने मेरा सुकून, वो खिलती सी हँसी वो बिना वजह का प्यार, जैसा थका-हारा सा लड़का को मिल जाए थोड़ा ऐतबार, ये साल आसान नहीं था ये मानता है दिल। कई बार खुद से भी मैं हारने लगा था पल-पल पर जब भी लगा सब कुछ बिखर रहा है, कहीं तुम्हारा साथ कहता था "तुम अकेले नहीं" ..। आगे जिंदगी जहाँ भी हमें ले जाए, सायद कहानियाँ बदलें या सायद रास्ते अलग हो जाए, पर एक बात हर साँस के साथ कहूँगा... यूं, कि मैं दिल से तुम्हारा शुक्रगुजार हूँ।
+<br><br>-मुरारी...M🧿
+</b></i></div>
+  <div class="back-arrow" onclick="go('page3','page2')">⬅</div>
+  <div class="arrow" onclick="go('page3','page4')">➜</div>
+</div>
+
+<div class="page page4" id="page4">
+  <div class="page-content" style="justify-content:center;">
+    <div class="glass-bubble">
+      <div class="outline" style="font-size:30px;">⋆𝙎☯𝙍𝙍𝙔😞🧿</div>
+    </div>
+  </div>
+  <div class="back-arrow" onclick="go('page4','page3')">⬅</div>
+  <div class="arrow" onclick="go('page4','page5')">➜</div>
+</div>
+
+<div class="page thought" id="page5">
+  <div class="page-content"><i><b>
+Heartly Sorry... 😞🧿<br><br>
+उस गलती के लिए जो मै बार बार करते आया जिसके वजह से आपका मानसिक हालत बिगड़ते गया और उसकी तनाव में आपका स्वास्थ्य पर असर किया। और मेरे दुर्वैवहार की वजह से आज सालों से आपको शारीरिक अस्वस्थ्य होना पर रहा है। असंकोच है सभी दुर्वैवहार पर लेकिन अब कहना उचित नहीं हम जानते है वो सब आप जानते हो और उसी को बार बार दोहराना, इसलिए शायद इस किए कि माफी न हो पर, ये माफी आपसे मांगी।🥺🤲
+</b></i></div>
+  <div class="back-arrow" onclick="go('page5','page4')">⬅</div>
+  <div class="arrow" onclick="go('page5','page6')">➜</div>
+</div>
+
+<div class="page thought" id="page6">
+  <div class="page-content"><b>Pagleee🫠</b><br><br><i><b>
+इतना उदास क्यों होना पगले. 🫠 क्या मिला तुझे उदास होके,जो इतना उदास-उदास सी रहती है हमेशा, उदास होके हमेशा अपने आप को तकलीफ़ देती है, हँसा रहा कर हँसते हुए तुम बहुत खूबसूरत लगती हो...। सुन न एक बात बताऊं तुझे.. एक बात तुझे पता है,हम सभी सांस लेकर हस नहीं सकते है, तुझे यकीन नहीं हो रही है ना, एक बार करो देखो कर नहीं पाओगी.. देखो-देखो 🫣कितनी हसीन लग रही है बच्ची हँसते हुए...🥺🧿, ऐसे ही मुस्कुराया कर ठीक..। और हाँ नया साल आ रही है.., साथ नए-नए सपने लेकर आ रही है उन सपनों के साथ जीना, और अपने जीवन में तरक्की खूब करना जिससे लोगों को फक्र हो तुम पर, और अपने माँ-पापा के नाम को रोशन करना, लोगों को नाज हो खुद की बेटी पर और दूसरों की भी बेटी पर तुम इतना तरक्की करना...। तुझे बहुत आगे जाना है अपने जीवन में, खुद को कमजोर न समझो तुम बहुत ही ताकतवर हो..। ऐसे खुद को बदनसीब मत कहा करो..। और हाँ मुस्कुराया करो.. वजह मिल ही जाएगा मुस्कुराने की... और अपने स्वास्थ्य की सुरक्षा अच्छे से करना, दुनियाँ में स्वास्थ्य से बड़ी कुछ नहीं है.. उसका ख्याल रखना.. बाँकी खयाल रखना पगले खुद का और स्वास्थ्य का ठीक... 😊🧿
+</b></i></div>
+  <div class="back-arrow" onclick="go('page6','page5')">⬅</div>
+  <div class="arrow" onclick="go('page6','page7')">➜</div>
+</div>
+
+<div class="page page7" id="page7">
+  <div class="page-content" style="justify-content:center; align-items:center; gap:15px;">
+    <div class="glass-bubble zig-zag-wish" style="font-size:14px; color:#fff; width: fit-content;">ℍ𝔸ℙℙ𝕐 ℕ𝔼𝕎 𝕐𝔼𝔸ℝ 𝕀ℕ 𝔸𝔻𝕍𝔸ℕℂ𝔼</div>
+    <div class="glass-bubble" style="background:#ff5fa2; color:#fff; display: inline-block; width: auto; padding: 8px 20px;">प्रिय 🧿🥹</div>
+    <div class="year">2026</div>
+  </div>
+  <div class="back-arrow" onclick="go('page7','page6')">⬅</div>
+  <div class="arrow" onclick="go('page7','page8')">➜</div>
+</div>
+
+<div class="page thought" id="page8">
+  <div class="page-content"><i><b>
+🌸नया साल 2026 और आने वाले हर पल आपके जीवन में सुकून, मुस्कान और नई उम्मीदें लेकर आए<br><br>
+बीता हुआ हर पल की हर दर्द आपके जीवन का सीख बन जाए, जो आपको मजबूत बनाएं, और आने वाला हर कल आपके लिए और आसान हो जाए।<br><br>
+आप ज़्यादा मुस्कुराओ, खुद को ज़्यादा समजो आप, और खुद से कभी आप हार मत मानों।<br><br>
+हमेशा खुश रहो आप… हमेशा मुस्कुराते रहो। क्योंकि..<br><br>
+<span style="font-size:15px; color:#c1121f;">
+हर घड़ी बदल रही है रूप जिंदगी, छांव है कभी, कभी है धूप ज़िंदगी, हर पल यहाँ जी भर जियो जो है समां, कल कल हो न हो...।।🫠😊🧿👋🌸
+</span>
+</b></i></div>
+  <div class="back-arrow" onclick="go('page8','page7')">⬅</div>
+</div>
+
+<script>
+function openGift() {
+  const p = document.getElementById('pass').value;
+  // Specific Password updated to: BittuuM#180504
+  if(p === "BittuuM#180504") {
+    document.getElementById('giftSection').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+  } else { 
+    alert("Incorrect Password! Please try again."); 
+  }
+}
+function go(curr, next) {
+  document.getElementById(curr).style.display = 'none';
+  document.getElementById(next).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
